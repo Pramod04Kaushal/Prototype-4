@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
     private GameObject focalPoint;
 
     public float playerSpeed = 150f;
+    public bool hasPowerup = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -29,5 +30,14 @@ public class PlayerController : MonoBehaviour
         Vector2 moveInput = controls.Player.Move.ReadValue<Vector2>();
         float forwardInput = moveInput.y;
         playerRb.AddForce(focalPoint.transform.forward * forwardInput * playerSpeed * Time.deltaTime);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Powerup"))
+        {
+            hasPowerup = true;
+            Destroy(other.gameObject);
+        }
     }
 }
