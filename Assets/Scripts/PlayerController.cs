@@ -5,9 +5,11 @@ public class PlayerController : MonoBehaviour
     private Rigidbody playerRb;
     private InputSystem_Actions controls;
     private GameObject focalPoint;
+    private float powerupStrength = 10.0f;
 
     public float playerSpeed = 150f;
     public bool hasPowerup = false;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -45,7 +47,11 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
         {
+            Rigidbody enemyRigidbody = collision.gameObject.GetComponent<Rigidbody>();
+            Vector3 awayFromPlayer = (collision.gameObject.transform.position - transform.position);
+
             Debug.Log("Collided with " + collision.gameObject.name + " with powerup set to " + hasPowerup);
+            enemyRigidbody.AddForce(awayFromPlayer * powerupStrength, ForceMode.Impulse);
         }
     }
 }
