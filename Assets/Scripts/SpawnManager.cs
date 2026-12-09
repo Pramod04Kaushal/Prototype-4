@@ -6,10 +6,12 @@ public class SpawnManager : MonoBehaviour
     public GameObject enemyPrefab;
     float spawnRange = 9;
     public int enemyCount;
+    public int waveNumber = 1; 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        SpawnEnemyWave(3);
+        SpawnEnemyWave(waveNumber);
 
 
     }
@@ -18,9 +20,11 @@ public class SpawnManager : MonoBehaviour
     void Update()
     {
         enemyCount = FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length;
+
         if(enemyCount == 0)
         {
-            SpawnEnemyWave(1);
+            waveNumber++;
+            SpawnEnemyWave(waveNumber);
         }
     }
 
